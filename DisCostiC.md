@@ -53,7 +53,7 @@
 <a name="description"></a>
 ## 💡 Description
 
-A `cross-architecture resource-based parallel simulation framework` that can efficiently predict the performance of real or hypothetical massively parallel MPI programs on current and future highly parallel heterogeneous systems.✨
+Distributed Cost in Cluster (DisCostiC) is a `cross-architecture resource-based parallel simulation framework` that can efficiently predict the performance of real or hypothetical massively parallel MPI programs on current and future highly parallel heterogeneous systems.✨
 
 The runtime predictions are carried out in a controlled environment through _`straightforward, portable, scalable, and efficient simulations`_.⭐
 
