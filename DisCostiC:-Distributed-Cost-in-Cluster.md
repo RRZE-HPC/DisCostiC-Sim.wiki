@@ -1,6 +1,4 @@
-# DisCostiC: Distributed Cost in Cluster
 
-  <a href=https://github.com/RRZE-HPC/DisCostiC-Sim/releases>Release page at GitHub</a>
   </a><a href="https://rrze-hpc.github.io/DisCostiC-Sim/doc/html/index.html">
   <img alt="HTML Doxygen doc" src="https://img.shields.io/badge/HTML%20Doxygen%20Doc%20-Read%20now!-red" />
   </a><a href="https://github.com/RRZE-HPC/DisCostiC-Sim/tree/main/doc/DisCostiC.pdf">
@@ -15,6 +13,9 @@
   <img alt="" src="https://img.shields.io/twitter/follow/AyeshaHamad4.svg?style=social&label=Follow" />
   </a><a href="https://doi.org/10.5281/zenodo.10606291">
   <img alt="DisCostiC Zenodo release" src="https://zenodo.org/badge/DOI/Zenodo%20Release.svg" />
+  <a href=https://github.com/RRZE-HPC/DisCostiC-Sim/releases>Release page at GitHub</a>
+  <img alt="HTML Doxygen doc" src="https://img.shields.io/badge/GitHub%20Release%20-See%20now!-purple" />
+
 
 ## Table of Contents
 
