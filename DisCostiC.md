@@ -128,7 +128,7 @@ One way to check the installation is to print the version and the help of the Di
 <a name="configuration"></a>
 ⏱️ **Configuration settings**:thought_balloon:
 
-The [test](test) folder in DisCostiC offers multiple MPI-parallelized programs (`benchmark_kernel`) in distinct functionality for computation (`kernel_mode`) and communication (`exchange_mode`). For illustration, a few examples are given below:
+The [test](https://github.com/RRZE-HPC/DisCostiC-Sim/tree/main/test) folder in DisCostiC offers multiple MPI-parallelized programs (`benchmark_kernel`) in distinct functionality for computation (`kernel_mode`) and communication (`exchange_mode`). For illustration, a few examples are given below:
 
 |`benchmark_kernel`                 | Description   |
 |--------------------- | ------------- |
@@ -166,9 +166,9 @@ The following `kernel_mode` is exclusively offered for the flexibility of the fr
 | `kernel_mode`                 | Integrated tool | Description |
 | --------------------- | ------------- | ------------- |
 | `COMP`          |   no external tool integrated |  This directly embeds the single-core pre-recorded ECM performance model data of the computational kernel into the simulator. |
-| `LBL`           |   no external tool integrated |  This reads the pre-recorded ECM performance model data for the computational kernel from an external file located at [nodelevel/configs](nodelevel/configs) folder. |
+| `LBL`           |   no external tool integrated |  This reads the pre-recorded ECM performance model data for the computational kernel from an external file located at [nodelevel/configs](https://github.com/RRZE-HPC/DisCostiC-Sim/tree/main/nodelevel/configs) folder. |
 | `SRC`           |   [Kerncraft](https://github.com/RRZE-HPC/kerncraft) integrated      |  This directly embeds the source code of the computational kernel into the simulator. |
-| `FILE`          |   [Kerncraft](https://github.com/RRZE-HPC/kerncraft) integrated      |  This reads the source code for the computational kernel from an external file located at [nodelevel/kernels](nodelevel/kernels) folder. |
+| `FILE`          |   [Kerncraft](https://github.com/RRZE-HPC/kerncraft) integrated      |  This reads the source code for the computational kernel from an external file located at [nodelevel/kernels](https://github.com/RRZE-HPC/DisCostiC-Sim/tree/main/nodelevel/kernels) folder. |
 
 The following `exchange_mode` is provided in LBL mode to enable model-based exploration through experimenting with various communication patterns in MPI applications. 
 
@@ -179,7 +179,7 @@ The following `exchange_mode` is provided in LBL mode to enable model-based expl
 | `direction`          |       It specifies the direction of message exchange as an int (1: uni-directional upwards shift in only positive direction, 2: bi-directional upwards and downwards shift in both positive and negative directions). |
 | `periodic`          |       It enables or disables the communication periodicity as a bool (0: false, 1: true). |
 
-The [config.cfg](config.cfg) file can be edited to select the `benchmark_kernel` and `kernel_mode`. More information about this `config.cfg` file is available in the [DisCostiC help](#help) documentation.
+The [config.cfg](https://github.com/RRZE-HPC/DisCostiC-Sim/blob/main/config.cfg) file can be edited to select the `benchmark_kernel` and `kernel_mode`. More information about this `config.cfg` file is available in the [DisCostiC help](#help) documentation.
 
 <a name="compilation"></a>
 🥅 **Compilation**:thought_balloon:
@@ -205,7 +205,7 @@ In the batch script, the number of the simulator processes is configured as the 
 | `sbatch Run_Simulation_ITAC.sh`          | This dumps the simulator's own trace into ITAC to investigate the implementation of the simulator. |
 
 
-The [Run_Simulation_ITAC.sh](Run_Simulation_ITAC.sh) script only generates a single STF file (`simulation.single.stf`) in the main directory due to the export of the following variables:
+The [Run_Simulation_ITAC.sh](https://github.com/RRZE-HPC/DisCostiC-Sim/blob/main/Run_Simulation_ITAC.sh) script only generates a single STF file (`simulation.single.stf`) in the main directory due to the export of the following variables:
 
 ```
 export VT_LOGFILE_FORMAT=SINGLESTF
@@ -315,8 +315,8 @@ To convert an OTF2 file to a single Structured Trace File (STF) file format `Dis
 <a name="cluster-configuration"></a>
 ## 💻 System model
 
-The system parameters, either hypothetical or actual, can be tuned by editing the [config.cfg](config.cfg) file available in the current directory.
-For the detailed documentation of the system model, please take a look at the [config.cfg](config.cfg) file and the `YAML files` available in the [machine files](nodelevel/machine-files) and [network files](interconnectlevel/network-files) directories.
+The system parameters, either hypothetical or actual, can be tuned by editing the [config.cfg](https://github.com/RRZE-HPC/DisCostiC-Sim/blob/main/config.cfg) file available in the current directory.
+For the detailed documentation of the system model, please take a look at the [config.cfg](https://github.com/RRZE-HPC/DisCostiC-Sim/blob/main/config.cfg) file and the `YAML files` available in the [machine files](https://github.com/RRZE-HPC/DisCostiC-Sim/tree/main/nodelevel/machine-files) and [network files](https://github.com/RRZE-HPC/DisCostiC-Sim/tree/main/interconnectlevel/network-files) directories.
 
 <a name="cluster"></a>    
 🔌 **Cluster model**:thought_balloon:
@@ -349,23 +349,23 @@ The YAML formatted network files and the choice of performance model and mode of
 | `waitio_mode`                               | Mode of the WaitIO MPI library (socket, file or hybrid) | 
 | `comm_model`                                | Performance model for communication (0: LogGP, 1: HOCKNEY) | 
 
-For illustration, a few examples of available [network files](interconnectlevel/network-files) are given below:
+For illustration, a few examples of available [network files](https://github.com/RRZE-HPC/DisCostiC-Sim/tree/main/interconnectlevel/network-files) are given below:
 
 | Network files (YAML format)                 | Description | 
 | --------------------- | ------------- | 
-| [InfiniBand_WaitIO_intercluster](interconnectlevel/network-files/A64FX_InfiniBand_WaitIO_socket_intercluster.cfg)          |       Communication across clusters for WaitIO MPI library and InfiniBand interconnect | 
-| [InfiniBand_WaitIO_internode](interconnectlevel/network-files/IcelakeSP_Platinum-8360Y_InfiniBand_WaitIO_socket_internode.cfg)          |       Communication across nodes for WaitIO MPI library and InfiniBand interconnect | 
-| [InfiniBand_WaitIO_interchip](interconnectlevel/network-files/IcelakeSP_Platinum-8360Y_InfiniBand_WaitIO_socket_interchip.cfg)          |       Communication across chips for WaitIO MPI library and InfiniBand interconnect | 
-| [InfiniBand_WaitIO_intrachip](interconnectlevel/network-files/IcelakeSP_Platinum-8360Y_InfiniBand_WaitIO_socket_intrachip.cfg)          |       Communication inside the chip for WaitIO MPI library and InfiniBand interconnect | 
-| [Tofu-D_WaitIO_internode](interconnectlevel/network-files/A64FX_Tofu-D_WaitIO_socket_internode.cfg)          |       Communication across nodes for WaitIO MPI library and Tofu-D interconnect    | 
-| [Tofu-D_WaitIO_interchip](interconnectlevel/network-files/A64FX_Tofu-D_WaitIO_socket_interchip.cfg)          |       Communication across chips for WaitIO MPI library and Tofu-D interconnect    | 
-| [Tofu-D_WaitIO_intrachip](interconnectlevel/network-files/A64FX_Tofu-D_WaitIO_socket_intrachip.cfg)          |       Communication inside the chip for WaitIO MPI library and Tofu-D interconnect | 
-| [InfiniBand_IntelMPI_internode](interconnectlevel/network-files/IcelakeSP_Platinum-8360Y_InfiniBand_IntelMPI_internode.cfg)          |       Communication across nodes for Intel MPI library and InfiniBand interconnect | 
-| [InfiniBand_IntelMPI_interchip](interconnectlevel/network-files/IcelakeSP_Platinum-8360Y_InfiniBand_IntelMPI_interchip.cfg)          |       Communication across chips for Intel MPI library and InfiniBand interconnect | 
-| [InfiniBand_IntelMPI_intrachip](interconnectlevel/network-files/IcelakeSP_Platinum-8360Y_InfiniBand_IntelMPI_intrachip.cfg)          |       Communication inside the chip for Intel MPI library and InfiniBand interconnect  | 
-| [OmniPath_IntelMPI_internode](interconnectlevel/network-files/BroadwellEP_E5-2630v4_OmniPath_IntelMPI_internode.cfg)          |       Communication across nodes for Intel MPI library and Omni-Path interconnect     | 
-| [OmniPath_IntelMPI_interchip](interconnectlevel/network-files/BroadwellEP_E5-2630v4_OmniPath_IntelMPI_interchip.cfg)          |       Communication across chips for Intel MPI library and Omni-Path interconnect     | 
-| [OmniPath_IntelMPI_intrachip](interconnectlevel/network-files/BroadwellEP_E5-2630v4_OmniPath_IntelMPI_intrachip.cfg)          |       Communication inside the chip for Intel MPI library and Omni-Path interconnect | 
+| [InfiniBand_WaitIO_intercluster](https://github.com/RRZE-HPC/DisCostiC-Sim/tree/main/interconnectlevel/network-files/A64FX_InfiniBand_WaitIO_socket_intercluster.cfg)          |       Communication across clusters for WaitIO MPI library and InfiniBand interconnect | 
+| [InfiniBand_WaitIO_internode](https://github.com/RRZE-HPC/DisCostiC-Sim/tree/main/interconnectlevel/network-files/IcelakeSP_Platinum-8360Y_InfiniBand_WaitIO_socket_internode.cfg)          |       Communication across nodes for WaitIO MPI library and InfiniBand interconnect | 
+| [InfiniBand_WaitIO_interchip](https://github.com/RRZE-HPC/DisCostiC-Sim/tree/main/interconnectlevel/network-files/IcelakeSP_Platinum-8360Y_InfiniBand_WaitIO_socket_interchip.cfg)          |       Communication across chips for WaitIO MPI library and InfiniBand interconnect | 
+| [InfiniBand_WaitIO_intrachip](https://github.com/RRZE-HPC/DisCostiC-Sim/tree/main/interconnectlevel/network-files/IcelakeSP_Platinum-8360Y_InfiniBand_WaitIO_socket_intrachip.cfg)          |       Communication inside the chip for WaitIO MPI library and InfiniBand interconnect | 
+| [Tofu-D_WaitIO_internode](https://github.com/RRZE-HPC/DisCostiC-Sim/tree/main/interconnectlevel/network-files/A64FX_Tofu-D_WaitIO_socket_internode.cfg)          |       Communication across nodes for WaitIO MPI library and Tofu-D interconnect    | 
+| [Tofu-D_WaitIO_interchip](https://github.com/RRZE-HPC/DisCostiC-Sim/tree/main/interconnectlevel/network-files/A64FX_Tofu-D_WaitIO_socket_interchip.cfg)          |       Communication across chips for WaitIO MPI library and Tofu-D interconnect    | 
+| [Tofu-D_WaitIO_intrachip](https://github.com/RRZE-HPC/DisCostiC-Sim/tree/main/interconnectlevel/network-files/A64FX_Tofu-D_WaitIO_socket_intrachip.cfg)          |       Communication inside the chip for WaitIO MPI library and Tofu-D interconnect | 
+| [InfiniBand_IntelMPI_internode](https://github.com/RRZE-HPC/DisCostiC-Sim/tree/main/interconnectlevel/network-files/IcelakeSP_Platinum-8360Y_InfiniBand_IntelMPI_internode.cfg)          |       Communication across nodes for Intel MPI library and InfiniBand interconnect | 
+| [InfiniBand_IntelMPI_interchip](https://github.com/RRZE-HPC/DisCostiC-Sim/tree/main/interconnectlevel/network-files/IcelakeSP_Platinum-8360Y_InfiniBand_IntelMPI_interchip.cfg)          |       Communication across chips for Intel MPI library and InfiniBand interconnect | 
+| [InfiniBand_IntelMPI_intrachip](https://github.com/RRZE-HPC/DisCostiC-Sim/tree/main/interconnectlevel/network-files/IcelakeSP_Platinum-8360Y_InfiniBand_IntelMPI_intrachip.cfg)          |       Communication inside the chip for Intel MPI library and InfiniBand interconnect  | 
+| [OmniPath_IntelMPI_internode](https://github.com/RRZE-HPC/DisCostiC-Sim/tree/main/interconnectlevel/network-files/BroadwellEP_E5-2630v4_OmniPath_IntelMPI_internode.cfg)          |       Communication across nodes for Intel MPI library and Omni-Path interconnect     | 
+| [OmniPath_IntelMPI_interchip](https://github.com/RRZE-HPC/DisCostiC-Sim/tree/main/interconnectlevel/network-files/BroadwellEP_E5-2630v4_OmniPath_IntelMPI_interchip.cfg)          |       Communication across chips for Intel MPI library and Omni-Path interconnect     | 
+| [OmniPath_IntelMPI_intrachip](https://github.com/RRZE-HPC/DisCostiC-Sim/tree/main/interconnectlevel/network-files/BroadwellEP_E5-2630v4_OmniPath_IntelMPI_intrachip.cfg)          |       Communication inside the chip for Intel MPI library and Omni-Path interconnect | 
 
 
 <a name="node"></a>    
@@ -386,24 +386,24 @@ The machine files in YAML format, the selection of compiler settings and the per
 | `compiler-flags`                            | STD and SIMD optimizations of the compiler | 
 | `pmodel`                                | Performance model for computation (Roofline, ECM) | 
 
-For illustration, a few examples of available [machine files](nodelevel/machine-files) are given below:
+For illustration, a few examples of available [machine files](https://github.com/RRZE-HPC/DisCostiC-Sim/tree/main/nodelevel/machine-files) are given below:
 
 | Machine files (YAML format)                 | Description | 
 | --------------------- | ------------- | 
 | [A64FX](nodelevel/machine-files/A64FX.yml)           |       48 core Fujitsu A64FX FX1000 CPU @ 1.8 GHz   | 
-| [IcelakeSP_Platinum-8360Y](nodelevel/machine-files/IcelakeSP_Platinum-8360Y.yml)          |      36 core Intel(R) Xeon(R) Icelake SP Platinum 8360Y CPU @ 2.4 GHz         | 
-| [CascadelakeSP_Gold-6248_SNC](nodelevel/machine-files/CascadelakeSP_Gold-6248_SNC.yml)           |   20 core Intel(R) Xeon(R) Cascadelake SP Gold 6248 CPU @ 2.5 GHz      | 
-| [SkylakeSP_Gold-5122](nodelevel/machine-files/SkylakeSP_Gold-5122.yml)           |       4 core Intel(R) Xeon(R) Skylake SP Gold 5122 CPU @ 3.6 GHz  |  
-| [SkylakeSP_Gold-6148](nodelevel/machine-files/SkylakeSP_Gold-6148.yml)           |       20 core Intel(R) Xeon(R) Skylake SP Gold 6148 CPU @ 2.4 GHz  | 
-| [SkylakeSP_Gold-6148_SNC](nodelevel/machine-files/SkylakeSP_Gold-6148_SNC.yml)           |    20 core Intel(R) Xeon(R) Skylake SP Gold 6148 CPU with SNC enabled @ 2.4 GHz   |   
-| [SkylakeSP_Platinum-8147](nodelevel/machine-files/SkylakeSP_Platinum-8147_2.7GHz.yml)           |      24 core Intel(R) Xeon(R) Skylake SP Platinum 8174 CPU @ 3.1 GHz (2.7 GHz used)     | 
-| [BroadwellEP_E5-2630v4](nodelevel/machine-files/BroadwellEP_E5-2630v4.yml)           |       18 core Intel(R) Xeon(R) Broadwell EN/EP/EX E5-2697 v4 CPU @ 2.3 GHz | 
-| [BroadwellEP_E5-2697v4_CoD](nodelevel/machine-files/BroadwellEP_E5-2697v4_CoD.yml)           |       18 core Intel(R) Xeon(R) Broadwell EN/EP/EX E5-2697 v4 CPU with CoD enabled @ 2.3 GHz | 
+| [IcelakeSP_Platinum-8360Y](https://github.com/RRZE-HPC/DisCostiC-Sim/tree/main/nodelevel/machine-files/IcelakeSP_Platinum-8360Y.yml)          |      36 core Intel(R) Xeon(R) Icelake SP Platinum 8360Y CPU @ 2.4 GHz         | 
+| [CascadelakeSP_Gold-6248_SNC](https://github.com/RRZE-HPC/DisCostiC-Sim/tree/main/nodelevel/machine-files/CascadelakeSP_Gold-6248_SNC.yml)           |   20 core Intel(R) Xeon(R) Cascadelake SP Gold 6248 CPU @ 2.5 GHz      | 
+| [SkylakeSP_Gold-5122](https://github.com/RRZE-HPC/DisCostiC-Sim/tree/main/nodelevel/machine-files/SkylakeSP_Gold-5122.yml)           |       4 core Intel(R) Xeon(R) Skylake SP Gold 5122 CPU @ 3.6 GHz  |  
+| [SkylakeSP_Gold-6148](https://github.com/RRZE-HPC/DisCostiC-Sim/tree/main/nodelevel/machine-files/SkylakeSP_Gold-6148.yml)           |       20 core Intel(R) Xeon(R) Skylake SP Gold 6148 CPU @ 2.4 GHz  | 
+| [SkylakeSP_Gold-6148_SNC](https://github.com/RRZE-HPC/DisCostiC-Sim/tree/main/nodelevel/machine-files/SkylakeSP_Gold-6148_SNC.yml)           |    20 core Intel(R) Xeon(R) Skylake SP Gold 6148 CPU with SNC enabled @ 2.4 GHz   |   
+| [SkylakeSP_Platinum-8147](https://github.com/RRZE-HPC/DisCostiC-Sim/tree/main/nodelevel/machine-files/SkylakeSP_Platinum-8147_2.7GHz.yml)           |      24 core Intel(R) Xeon(R) Skylake SP Platinum 8174 CPU @ 3.1 GHz (2.7 GHz used)     | 
+| [BroadwellEP_E5-2630v4](https://github.com/RRZE-HPC/DisCostiC-Sim/tree/main/nodelevel/machine-files/BroadwellEP_E5-2630v4.yml)           |       18 core Intel(R) Xeon(R) Broadwell EN/EP/EX E5-2697 v4 CPU @ 2.3 GHz | 
+| [BroadwellEP_E5-2697v4_CoD](https://github.com/RRZE-HPC/DisCostiC-Sim/tree/main/nodelevel/machine-files/BroadwellEP_E5-2697v4_CoD.yml)           |       18 core Intel(R) Xeon(R) Broadwell EN/EP/EX E5-2697 v4 CPU with CoD enabled @ 2.3 GHz | 
 | [HaswellEP_E5-2695v3](nodelevel/machine-files/HaswellEP_E5-2695v3.yml)           |       14 core Intel(R) Xeon(R) Haswell EN/EP/EX E5-2695 v3 CPU @ 2.3 GHz | 
-| [HaswellEP_E5-2695v3_CoD](nodelevel/machine-files/HaswellEP_E5-2695v3_CoD.yml)           |       14 core Intel(R) Xeon(R) Haswell EN/EP/EX E5-2695 v3 CPU with CoD enabled @ 2.3 GHz  | 
-| [IvyBridgeEP_E5-2660v2](nodelevel/machine-files/IvyBridgeEP_E5-2660v2.yml)           |       10 core Intel(R) Xeon(R) IvyBridge EN/EP/EX E5-2660 v2 CPU @ 2.2 GHz | 
-| [IvyBridgeEP_E5-2690v2](nodelevel/machine-files/IvyBridgeEP_E5-2690v2.yml)           |       10 core Intel(R) Xeon(R) IvyBridge EN/EP/EX E5-2690 v2 CPU @ 3.0 GHz | 
-| [SandyBridgeEP_E5-2680](nodelevel/machine-files/SandyBridgeEP_E5-2680.yml)           |    8 core Intel(R) Xeon(R) SandyBridge EN/EP E5-2680 CPU @ 2.7 GHz   | 
+| [HaswellEP_E5-2695v3_CoD](https://github.com/RRZE-HPC/DisCostiC-Sim/tree/main/nodelevel/machine-files/HaswellEP_E5-2695v3_CoD.yml)           |       14 core Intel(R) Xeon(R) Haswell EN/EP/EX E5-2695 v3 CPU with CoD enabled @ 2.3 GHz  | 
+| [IvyBridgeEP_E5-2660v2](https://github.com/RRZE-HPC/DisCostiC-Sim/tree/main/nodelevel/machine-files/IvyBridgeEP_E5-2660v2.yml)           |       10 core Intel(R) Xeon(R) IvyBridge EN/EP/EX E5-2660 v2 CPU @ 2.2 GHz | 
+| [IvyBridgeEP_E5-2690v2](https://github.com/RRZE-HPC/DisCostiC-Sim/tree/main/nodelevel/machine-files/IvyBridgeEP_E5-2690v2.yml)           |       10 core Intel(R) Xeon(R) IvyBridge EN/EP/EX E5-2690 v2 CPU @ 3.0 GHz | 
+| [SandyBridgeEP_E5-2680](https://github.com/RRZE-HPC/DisCostiC-Sim/tree/main/nodelevel/machine-files/SandyBridgeEP_E5-2680.yml)           |    8 core Intel(R) Xeon(R) SandyBridge EN/EP E5-2680 CPU @ 2.7 GHz   | 
 
 <a name="help"></a>    
 **DisCostiC help**:thought_balloon:
@@ -491,14 +491,14 @@ python staticanalysis/Convert-<benchmark_kernel>.py
 | Files                  | Description | 
 | --------------------- | ------------- | 
 | `Convert-<benchmark_kernel>.py`          | A helper script that takes the original code and, through annotation, locates code loops and communication and identifies user-defined variables, such as dim_x and dim_y in the Cartesian stencil heat.c code, and ultimately generates DSEL code. | 
-| `requirements.txt`               | Each (sub)dependency is listed and pinned using "==" to specify a particular package version; see [requirements.txt](staticanalysis/requirements.txt). This project makes use of the lightweight `Python tree data structure` [anytree==2.8.0](https://pypi.org/project/anytree) and `type hints for Python 3.7+` [typing_extensions==4.4.0](https://pypi.org/project/typing-extensions). These dependencies are later installed (normally in a virtual environment) through pip using the `pip install -r staticanalysis/requirements.txt` command. The generated tree's syntax is the same as the original C/C++ code. | 
+| `requirements.txt`               | Each (sub)dependency is listed and pinned using "==" to specify a particular package version; see [requirements.txt](https://github.com/RRZE-HPC/DisCostiC-Sim/blob/main/staticanalysis/requirements.txt). This project makes use of the lightweight `Python tree data structure` [anytree==2.8.0](https://pypi.org/project/anytree) and `type hints for Python 3.7+` [typing_extensions==4.4.0](https://pypi.org/project/typing-extensions). These dependencies are later installed (normally in a virtual environment) through pip using the `pip install -r staticanalysis/requirements.txt` command. The generated tree's syntax is the same as the original C/C++ code. | 
 
 For the specified program, this will produce the following files:
 
 | Files                  | Location       |Description | 
 | --------------------- | ------------- | ------------- | 
-| `<benchmark_kernel>.c`          |  [nodelevel/kernels](nodelevel/kernels)  | It comprises only the generated computational loop kernel of the MPI parallel program. | 
-| `<benchmark_kernel>_<kernel_mode>.hpp`   |  [test](test)               | It includes the entire generated code expressed in DisCostiC DSEL language. | 
+| `<benchmark_kernel>.c`          |  [nodelevel/kernels](https://github.com/RRZE-HPC/DisCostiC-Sim/tree/main/nodelevel/kernels)  | It comprises only the generated computational loop kernel of the MPI parallel program. | 
+| `<benchmark_kernel>_<kernel_mode>.hpp`   |  [test](https://github.com/RRZE-HPC/DisCostiC-Sim/tree/main/test)               | It includes the entire generated code expressed in DisCostiC DSEL language. | 
 
 <a name="essential-routines"></a>
 📝 **Essential DisCostiC routines**:thought_balloon:
@@ -583,12 +583,12 @@ for (auto rank : DisCostiC::getRange(systemsize))
 <a name="documentation"></a>    
 📝 **Code documentation: suite of C++ data structures and enumerated types**:thought_balloon:
 
-The HTML and LaTeX documentation can be generated by [doxygen](http://www.doxygen.nl). To build the documentation, navigate to the [Doxyfile](Doxyfile) file available in the current directory and run the command:
+The HTML and LaTeX documentation can be generated by [doxygen](http://www.doxygen.nl). To build the documentation, navigate to the [Doxyfile](https://github.com/RRZE-HPC/DisCostiC-Sim/blob/main/Doxyfile) file available in the current directory and run the command:
 
 ```
 doxygen Doxyfile
 ```
-To read the HTML and LaTeX documentation, point to a web browser at [doc/html/index.html](https://rrze-hpc.github.io/DisCostiC-Sim/doc/html/index.html) and perform make in the [doc/latex](doc/DisCostiC.pdf), respectively.	
+To read the HTML and LaTeX documentation, point to a web browser at [doc/html/index.html](https://rrze-hpc.github.io/DisCostiC-Sim/doc/html/index.html) and perform make in the [doc/latex](https://github.com/RRZE-HPC/DisCostiC-Sim/blob/main/doc/DisCostiC.pdf), respectively.	
 
 
 <a name="mpi-parallelized-implementation"></a>
@@ -652,7 +652,7 @@ The necessary information gathered from all processes of the new communicator is
 <a name="license"></a>
 ## 🔒 License
  
-[AGPL-3.0](LICENSE)
+[AGPL-3.0](https://github.com/RRZE-HPC/DisCostiC-Sim/blob/main/LICENSE)
  
 <a name="disclaimer"></a>
 ## :warning: Disclaimer
